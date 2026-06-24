@@ -1,0 +1,46 @@
+server:
+  port: 9100
+
+spring:
+  application:
+    name: lx-cross-api
+  servlet:
+    multipart:
+      max-file-size: 1024MB
+      max-request-size: 1024MB
+  datasource:
+    url: jdbc:mysql://gz-cdb-bq7gk3k5.sql.tencentcdb.com:63606/lx_cross?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowMultiQueries=true
+    username: root
+    password: Yiguo9527_
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+minio:
+  endpoint: http://119.167.165.27:58010
+  access-key: minioadmin
+  secret-key: Ygcx2025
+  buckets:
+    files: lx-files
+    code: lx-code
+    video: lx-video
+    cert: lx-cert
+    website: lx-website
+
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
