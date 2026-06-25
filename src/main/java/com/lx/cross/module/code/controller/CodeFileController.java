@@ -1,5 +1,8 @@
 package com.lx.cross.module.code.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
 import com.lx.cross.common.Result;
@@ -11,6 +14,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+@Api(tags = "代码文件")
 @RestController
 @RequestMapping("/api/code/file")
 @RequiredArgsConstructor
@@ -19,6 +23,7 @@ public class CodeFileController {
     private final CodeFileMapper codeFileMapper;
     private final CodeFileService codeFileService;
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<CodeFile>> page(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(required = false) Long userId, @RequestParam(required = false) Integer encryptStatus) {
         LambdaQueryWrapper<CodeFile> qw = new LambdaQueryWrapper<>();
@@ -29,6 +34,7 @@ public class CodeFileController {
         return Result.ok(PageResult.of(p.getTotal(), p.getCurrent(), p.getSize(), p.getRecords()));
     }
 
+    @ApiOperation("查询")
     @GetMapping("/{id}")
     public Result<CodeFile> getById(@PathVariable Long id) {
         CodeFile cf = codeFileMapper.selectById(id);
@@ -45,6 +51,7 @@ public class CodeFileController {
         return Result.ok();
     }
 
+    @ApiOperation("查询")
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @RequestBody CodeFile cf) {
         cf.setId(id);
@@ -52,6 +59,7 @@ public class CodeFileController {
         return Result.ok();
     }
 
+    @ApiOperation("查询")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         codeFileMapper.deleteById(id);
@@ -61,6 +69,7 @@ public class CodeFileController {
     /**
      * 触发AES-256加密（异步执行）
      */
+    @ApiOperation("查询")
     @PostMapping("/{id}/encrypt")
     public Result<String> encrypt(@PathVariable Long id) {
         CodeFile cf = codeFileMapper.selectById(id);

@@ -1,5 +1,8 @@
 package com.lx.cross.module.business.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
 import com.lx.cross.common.Result;
@@ -10,6 +13,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+@Api(tags = "人员管理")
 @RestController
 @RequestMapping("/api/biz/personnel")
 @RequiredArgsConstructor
@@ -17,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 public class BizPersonnelController {
     private final BizPersonnelMapper personnelMapper;
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<BizPersonnel>> page(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(required = false) Long userId, @RequestParam(required = false) String department) {
         LambdaQueryWrapper<BizPersonnel> qw = new LambdaQueryWrapper<>();

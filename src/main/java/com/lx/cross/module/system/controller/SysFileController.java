@@ -1,5 +1,8 @@
 package com.lx.cross.module.system.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
 import com.lx.cross.common.Result;
@@ -14,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Map;
 
+@Api(tags = "文件管理")
 @RestController
 @RequestMapping("/api/sys/file")
 @RequiredArgsConstructor
@@ -27,6 +31,7 @@ public class SysFileController {
         return paramUserId != null ? paramUserId : UserContext.getUserId();
     }
 
+    @ApiOperation("查询")
     @PostMapping("/upload")
     public Result<SysFile> upload(@RequestParam MultipartFile file,
                                    @RequestParam(required = false) Long userId,
@@ -35,6 +40,7 @@ public class SysFileController {
     }
 
     /** MD5秒传检查 */
+    @ApiOperation("查询")
     @PostMapping("/upload/check")
     public Result<Map<String, Object>> check(@RequestParam String md5,
                                               @RequestParam(required = false) Long userId) {
@@ -42,6 +48,7 @@ public class SysFileController {
     }
 
     /** 上传分片 */
+    @ApiOperation("查询")
     @PostMapping("/upload/chunk")
     public Result<Void> uploadChunk(@RequestParam String uploadId,
                                      @RequestParam int chunkIndex,
@@ -52,6 +59,7 @@ public class SysFileController {
     }
 
     /** 合并分片 */
+    @ApiOperation("查询")
     @PostMapping("/upload/merge")
     public Result<SysFile> merge(@RequestParam String uploadId,
                                   @RequestParam String fileName,
@@ -61,17 +69,20 @@ public class SysFileController {
         return Result.ok(fileService.mergeChunks(uploadId, fileName, resolveUserId(userId), platform, md5));
     }
 
+    @ApiOperation("查询")
     @GetMapping("/download/{id}")
     public byte[] download(@PathVariable Long id) {
         return fileService.download(id);
     }
 
+    @ApiOperation("查询")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         fileService.delete(id);
         return Result.ok();
     }
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<SysFile>> page(@RequestParam(defaultValue = "1") int page,
                                              @RequestParam(defaultValue = "10") int size,
@@ -87,6 +98,7 @@ public class SysFileController {
         return Result.ok(PageResult.of(p.getTotal(), p.getCurrent(), p.getSize(), p.getRecords()));
     }
 
+    @ApiOperation("查询")
     @GetMapping("/{id}")
     public Result<SysFile> getById(@PathVariable Long id) {
         return Result.ok(fileService.getById(id));

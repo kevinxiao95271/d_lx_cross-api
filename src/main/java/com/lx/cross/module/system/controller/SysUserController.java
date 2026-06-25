@@ -1,5 +1,8 @@
 package com.lx.cross.module.system.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.*;
 import com.lx.cross.module.system.entity.*;
 import com.lx.cross.module.system.service.SysUserService;
@@ -13,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import java.util.*;
 
+@Api(tags = "用户管理")
 @RestController
 @RequestMapping("/api/sys/user")
 @RequiredArgsConstructor

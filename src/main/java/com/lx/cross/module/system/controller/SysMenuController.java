@@ -1,5 +1,8 @@
 package com.lx.cross.module.system.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import cn.hutool.core.collection.CollUtil;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
@@ -14,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Api(tags = "菜单管理")
 @RestController
 @RequestMapping("/api/sys/menu")
 @RequiredArgsConstructor
@@ -22,12 +26,14 @@ public class SysMenuController {
 
     private final SysMenuMapper menuMapper;
 
+    @ApiOperation("查询")
     @GetMapping("/list")
     public Result<?> list() {
         return Result.ok(menuMapper.selectList(
                 new LambdaQueryWrapper<SysMenu>().orderByAsc(SysMenu::getSort)));
     }
 
+    @ApiOperation("查询")
     @GetMapping("/tree")
     public Result<List<Map<String, Object>>> tree() {
         List<SysMenu> all = menuMapper.selectList(
@@ -64,6 +70,7 @@ public class SysMenuController {
         return Result.ok(roots);
     }
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<SysMenu>> page(@RequestParam(defaultValue = "1") int page,
                                              @RequestParam(defaultValue = "20") int size) {
@@ -72,6 +79,7 @@ public class SysMenuController {
         return Result.ok(PageResult.of(p.getTotal(), p.getCurrent(), p.getSize(), p.getRecords()));
     }
 
+    @ApiOperation("查询")
     @GetMapping("/{id}")
     public Result<SysMenu> getById(@PathVariable Long id) {
         return Result.ok(menuMapper.selectById(id));
@@ -83,6 +91,7 @@ public class SysMenuController {
         return Result.ok();
     }
 
+    @ApiOperation("查询")
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @RequestBody SysMenu menu) {
         menu.setId(id);
@@ -90,6 +99,7 @@ public class SysMenuController {
         return Result.ok();
     }
 
+    @ApiOperation("查询")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         menuMapper.deleteById(id);

@@ -1,5 +1,8 @@
 package com.lx.cross.module.system.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
 import com.lx.cross.common.Result;
@@ -11,6 +14,7 @@ import cn.hutool.core.util.IdUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+@Api(tags = "API密钥")
 @RestController
 @RequestMapping("/api/key")
 @RequiredArgsConstructor
@@ -18,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
 public class ApiKeyController {
     private final ApiKeyMapper apiKeyMapper;
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<ApiKey>> page(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(required = false) Long userId) {
         LambdaQueryWrapper<ApiKey> qw = new LambdaQueryWrapper<>();
@@ -36,6 +41,7 @@ public class ApiKeyController {
         return Result.ok(key);
     }
 
+    @ApiOperation("查询")
     @PutMapping("/{id}/toggle")
     public Result<Void> toggle(@PathVariable Long id) {
         ApiKey key = apiKeyMapper.selectById(id);
@@ -44,6 +50,7 @@ public class ApiKeyController {
         return Result.ok();
     }
 
+    @ApiOperation("查询")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         apiKeyMapper.deleteById(id);

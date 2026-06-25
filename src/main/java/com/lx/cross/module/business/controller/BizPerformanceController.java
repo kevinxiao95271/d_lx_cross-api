@@ -1,5 +1,8 @@
 package com.lx.cross.module.business.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
 import com.lx.cross.common.Result;
@@ -14,6 +17,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
+@Api(tags = "业绩管理")
 @RestController
 @RequestMapping("/api/biz/performance")
 @RequiredArgsConstructor
@@ -24,6 +28,7 @@ public class BizPerformanceController {
 
     private static final DateTimeFormatter DF = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<BizPerformance>> page(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(required = false) Long userId, @RequestParam(required = false) Long personnelId) {
         LambdaQueryWrapper<BizPerformance> qw = new LambdaQueryWrapper<>();
@@ -42,6 +47,7 @@ public class BizPerformanceController {
     // ===== 聚合看板 =====
 
     /** 总业绩概览：总金额、记录数、本月金额 */
+    @ApiOperation("查询")
     @GetMapping("/overview")
     public Result<Map<String, Object>> overview() {
         Map<String, Object> data = performanceMapper.selectOverview();
@@ -54,6 +60,7 @@ public class BizPerformanceController {
     }
 
     /** 趋势：按日/周/月/年 */
+    @ApiOperation("查询")
     @GetMapping("/trend")
     public Result<List<Map<String, Object>>> trend(@RequestParam(defaultValue = "month") String period) {
         LocalDate now = LocalDate.now();
@@ -85,6 +92,7 @@ public class BizPerformanceController {
     }
 
     /** 分布：按分类/来源 */
+    @ApiOperation("查询")
     @GetMapping("/distribution")
     public Result<List<Map<String, Object>>> distribution(
             @RequestParam(defaultValue = "category") String dimension,
@@ -97,6 +105,7 @@ public class BizPerformanceController {
 
     // ===== 画像 =====
 
+    @ApiOperation("查询")
     @GetMapping("/portrait/page")
     public Result<PageResult<BizPersonnelPortrait>> portraitPage(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(required = false) Long personnelId) {
         LambdaQueryWrapper<BizPersonnelPortrait> qw = new LambdaQueryWrapper<>();

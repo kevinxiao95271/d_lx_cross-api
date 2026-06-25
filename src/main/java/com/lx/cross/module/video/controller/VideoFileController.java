@@ -1,5 +1,8 @@
 package com.lx.cross.module.video.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
 import com.lx.cross.common.Result;
@@ -10,6 +13,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+@Api(tags = "视频文件")
 @RestController
 @RequestMapping("/api/video/file")
 @RequiredArgsConstructor
@@ -18,6 +22,7 @@ public class VideoFileController {
     private final VideoFileMapper videoFileMapper;
     private final VideoTranscodeRecordMapper transcodeMapper;
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<VideoFile>> page(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(required = false) Long userId, @RequestParam(required = false) Integer status) {
         LambdaQueryWrapper<VideoFile> qw = new LambdaQueryWrapper<>();

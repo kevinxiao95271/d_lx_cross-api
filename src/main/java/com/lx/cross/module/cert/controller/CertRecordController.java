@@ -1,5 +1,8 @@
 package com.lx.cross.module.cert.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
 import com.lx.cross.common.Result;
@@ -10,6 +13,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+@Api(tags = "证照记录")
 @RestController
 @RequestMapping("/api/cert/record")
 @RequiredArgsConstructor
@@ -18,6 +22,7 @@ public class CertRecordController {
     private final CertRecordMapper certRecordMapper;
     private final CertAttachmentMapper attachmentMapper;
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<CertRecord>> page(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(required = false) Long userId, @RequestParam(required = false) Long certTypeId) {
         LambdaQueryWrapper<CertRecord> qw = new LambdaQueryWrapper<>();

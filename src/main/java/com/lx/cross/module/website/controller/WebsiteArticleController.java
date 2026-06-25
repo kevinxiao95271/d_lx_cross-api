@@ -1,5 +1,8 @@
 package com.lx.cross.module.website.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
 import com.lx.cross.common.Result;
@@ -10,6 +13,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+@Api(tags = "网站文章")
 @RestController
 @RequestMapping("/api/website/article")
 @RequiredArgsConstructor
@@ -17,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 public class WebsiteArticleController {
     private final WebsiteArticleMapper articleMapper;
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<WebsiteArticle>> page(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(required = false) Long siteId, @RequestParam(required = false) String category) {
         LambdaQueryWrapper<WebsiteArticle> qw = new LambdaQueryWrapper<>();

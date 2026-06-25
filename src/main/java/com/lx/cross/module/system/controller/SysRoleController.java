@@ -1,5 +1,8 @@
 package com.lx.cross.module.system.controller;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import com.lx.cross.common.PageResult;
 import com.lx.cross.common.RequirePermission;
 import com.lx.cross.common.Result;
@@ -13,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Api(tags = "角色管理")
 @RestController
 @RequestMapping("/api/sys/role")
 @RequiredArgsConstructor
@@ -24,11 +28,13 @@ public class SysRoleController {
     private final SysUserRoleMapper userRoleMapper;
     private final SysMenuMapper menuMapper;
 
+    @ApiOperation("查询")
     @GetMapping("/list")
     public Result<?> list() {
         return Result.ok(roleMapper.selectList(new LambdaQueryWrapper<SysRole>().eq(SysRole::getStatus, 1)));
     }
 
+    @ApiOperation("查询")
     @GetMapping("/page")
     public Result<PageResult<SysRole>> page(@RequestParam(defaultValue = "1") int page,
                                              @RequestParam(defaultValue = "10") int size) {
@@ -37,6 +43,7 @@ public class SysRoleController {
         return Result.ok(PageResult.of(p.getTotal(), p.getCurrent(), p.getSize(), p.getRecords()));
     }
 
+    @ApiOperation("查询")
     @GetMapping("/{id}")
     public Result<SysRole> getById(@PathVariable Long id) {
         return Result.ok(roleMapper.selectById(id));
@@ -48,6 +55,7 @@ public class SysRoleController {
         return Result.ok();
     }
 
+    @ApiOperation("查询")
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @RequestBody SysRole role) {
         role.setId(id);
@@ -55,6 +63,7 @@ public class SysRoleController {
         return Result.ok();
     }
 
+    @ApiOperation("查询")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         roleMapper.deleteById(id);
@@ -64,6 +73,7 @@ public class SysRoleController {
     // ===== 角色-菜单配置 =====
 
     /** 获取角色已分配的菜单ID列表 */
+    @ApiOperation("查询")
     @GetMapping("/{roleId}/menus")
     public Result<List<Long>> getRoleMenus(@PathVariable Long roleId) {
         List<SysRoleMenu> list = roleMenuMapper.selectList(
@@ -72,6 +82,7 @@ public class SysRoleController {
     }
 
     /** 给角色分配菜单（全量替换） */
+    @ApiOperation("查询")
     @PostMapping("/{roleId}/menus")
     public Result<Void> assignMenus(@PathVariable Long roleId, @RequestBody List<Long> menuIds) {
         // 先删后增
